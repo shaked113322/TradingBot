@@ -182,7 +182,6 @@ def update_dashboard(scan_num: int, t: str, session: str, risk,
     out.append(f"╚{W54}╝")
 
     text = "\n".join(out) + "\n"
-    os.system("cls" if os.name == "nt" else "clear")
     try:
         sys.stdout.write(text)
     except UnicodeEncodeError:
