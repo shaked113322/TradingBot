@@ -1,0 +1,13 @@
+# Trading bot dependencies — pinned to the versions verified working.
+# Install on the VPS with:  pip install -r requirements.txt
+alpaca-py==0.43.4
+pandas==3.0.3
+numpy==2.2.6
+xgboost==3.2.0
+scikit-learn==1.8.0
+stable-baselines3==2.8.0
+gymnasium==1.2.3
+torch==2.12.0
+python-dotenv==1.2.2
+pytz==2026.2
+requests==2.34.2

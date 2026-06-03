@@ -1,0 +1,26 @@
+# ── Secrets — NEVER commit these ──────────────────────────────
+.env
+
+# ── Trained models & learning state (copied via scp, not git) ──
+# Kept out of git so a future `git pull` can never wipe your learning.
+ml_models/
+ml_model.pkl
+ml_trades.csv
+
+# ── Local runtime / state files ───────────────────────────────
+logs/
+bot_state.json
+controls.json
+dashboard.log
+_bt_bars.pkl
+_fills.pkl
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# ── OS / editor junk ──────────────────────────────────────────
+.DS_Store
+Thumbs.db

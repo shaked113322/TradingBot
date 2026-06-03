@@ -1,0 +1,25 @@
+# systemd unit for the trading bot.
+# Copy to /etc/systemd/system/trading-bot.service on the VPS, then:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now trading-bot
+# Adjust User= and the paths if you didn't deploy to /home/trader/TradingBot.
+
+[Unit]
+Description=Algorithmic Trading Bot (Alpaca paper)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=trader
+WorkingDirectory=/home/trader/TradingBot
+ExecStart=/home/trader/TradingBot/venv/bin/python run.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+# Bot logs go to logs/<date>.log already; this captures stdout too.
+StandardOutput=append:/home/trader/TradingBot/logs/service.log
+StandardError=append:/home/trader/TradingBot/logs/service.log
+
+[Install]
+WantedBy=multi-user.target
